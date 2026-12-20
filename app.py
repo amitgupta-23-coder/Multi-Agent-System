@@ -1,9 +1,16 @@
 import time
+import os
 import streamlit as st
 import streamlit.components.v1 as components
 
-from Agent import build_reader_agent, build_search_agent, writer_chain, critic_chain
+# Load API keys from Streamlit Cloud Secrets before importing Agent.
+for key in ("GROQ_API_KEY", "TAVILY_API_KEY"):
+    try:
+        os.environ.setdefault(key, st.secrets[key])
+    except (KeyError, FileNotFoundError):
+        pass
 
+from Agent import build_reader_agent, build_search_agent, writer_chain, critic_chain
 # Needed for the "is this a research topic?" check.
 # Use the same variable you created in Agent.py (e.g. llm = ChatGroq(...)).
 try:
